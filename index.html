@@ -82,10 +82,26 @@ body{
     radial-gradient(90% 60% at 10% 90%,rgba(22,51,63,.5),transparent 70%);
   pointer-events:none;
 }
-.eyebrow{
-  font-size:.82rem;color:var(--mute);letter-spacing:.02em;
-  margin-bottom:clamp(28px,5vw,48px);
+
+.ask{
+  margin-top:clamp(8px,2vw,20px);
+  font-family:var(--display);
+  font-weight:400;
+  font-size:clamp(1.02rem,3vw,1.5rem);
+  line-height:1.65;
+  letter-spacing:-.015em;
+  color:var(--mute);
+  max-width:30ch;
+  margin-bottom:clamp(26px,5vw,44px);
+  position:relative;
+  padding-inline-start:clamp(16px,3vw,24px);
 }
+.ask::before{
+  content:"";position:absolute;inset-inline-start:0;top:.42em;bottom:.42em;
+  width:2px;background:linear-gradient(180deg,var(--amber),rgba(216,154,63,.15));
+  border-radius:2px;
+}
+.ask b{color:var(--bone);font-weight:500}
 
 .figure{
   font-family:var(--display);
@@ -119,12 +135,6 @@ body{
 }
 .claim b{font-weight:700;color:var(--amber)}
 
-.lede{
-  font-size:clamp(.98rem,2vw,1.12rem);
-  color:var(--mute);
-  max-width:46ch;
-  margin-bottom:clamp(32px,5vw,44px);
-}
 
 /* ── الأزرار ────────────────────────────── */
 .btn{
@@ -255,6 +265,36 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;
 .slot{font-size:.86rem;color:var(--dim);border:1px dashed var(--line);padding:10px 18px;border-radius:2px}
 .legal{font-size:.8rem;color:var(--dim);max-width:46ch;line-height:1.7}
 
+/* ── ضبط الجوال ─────────────────────────── */
+@media(max-width:560px){
+  body{font-size:15.5px}
+  .hero{padding-block:100px 64px;min-height:auto}
+  .figure{font-size:clamp(3rem,19vw,5.5rem);letter-spacing:-.05em}
+  .ask{padding-inline-start:14px}
+  .btn{width:100%;justify-content:center;padding-block:17px}
+  .btn-row{gap:14px}
+  .btn-note{width:100%;text-align:center}
+  .top .wrap{height:58px}
+  .top-link{padding:8px 15px;font-size:.8rem}
+  .slip-head{gap:12px}
+  .step{grid-template-columns:1fr;gap:8px}
+  .step-w{padding-top:0}
+  .close{padding-block:70px}
+  footer .wrap{flex-direction:column;align-items:flex-start;gap:16px}
+}
+@media(max-width:380px){
+  .figure{font-size:clamp(2.6rem,17vw,4rem)}
+  .mark{font-size:.88rem}
+}
+
+/* اللمس — بلا تعليق hover */
+@media(hover:none){
+  .btn:hover{transform:none;box-shadow:none}
+  .slip:hover{background:none}
+  .slip:active{background:rgba(237,231,220,.04)}
+  .top-link:hover{border-color:var(--line);color:var(--bone)}
+}
+
 /* ── تسلسل الظهور ───────────────────────── */
 .rise{opacity:0;transform:translateY(18px)}
 .lit .rise{
@@ -289,16 +329,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;
 
 <div class="wrap">
   <div class="hero" id="hero">
-    <p class="eyebrow rise d1" id="eyebrow"></p>
+    <p class="ask rise d1" id="ask"></p>
 
     <div class="figure rise d2" id="figure"></div>
     <p class="figure-label rise d2" id="figureNote"></p>
 
     <h1 class="claim rise d3" id="claim"></h1>
 
-    <p class="lede rise d4" id="lede"></p>
-
-    <div class="btn-row rise d5">
+    <div class="btn-row rise d4">
       <a class="btn" data-cta id="ctaMain"></a>
       <span class="btn-note" id="ctaNote"></span>
     </div>
@@ -445,12 +483,12 @@ const CFG = {
   ctaEnd     : "ابدأ من هنا",                  // زر الخاتمة
 
   // ── البطل ─────────────────────────────────────────────
-  eyebrow    : "للمحامي الذي يعمل وحده على قضية كبيرة",
+  ask        : "إذا كان المحاميان يستخدمان الذكاء الاصطناعي — <b>فمن يدخل الجلسة أقوى؟</b>",
+
   figure     : "3,000,000",
   figureNote : "ريال — قيمة القضية",
   claim      : "والفارق بين ربحها وخسارتها قد يكون",
   claimBold  : "تفصيلاً واحداً فات في وقته.",
-  lede       : "أداة تُبنى لقضيتك وحدها — تعرف وقائعها، وتحفظ نصوصها، وتُمسك ما يفلت منك.",
 
   // ── الخاتمة ───────────────────────────────────────────
   closeTitle : "احجز جلسة تحديد النطاق",
@@ -516,8 +554,12 @@ document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 const put = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
 
 ["brand","footerSlot","ctaShort","ctaMain","ctaNote","ctaEnd",
- "eyebrow","figure","figureNote","lede","closeTitle","closeSub","legal"]
+ "figure","figureNote","closeTitle","closeSub","legal",
+]
   .forEach(k => put(k, CFG[k]));
+
+// نصوص تحتمل تمييزاً
+document.getElementById("ask").innerHTML = CFG.ask;
 
 document.getElementById("claim").innerHTML =
   `${CFG.claim} <b>${CFG.claimBold}</b>`;
