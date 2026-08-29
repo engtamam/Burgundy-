@@ -282,25 +282,25 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;
 
 <header class="top">
   <div class="wrap">
-    <div class="mark">أداة القضية<span>.</span></div>
-    <a class="top-link" data-cta>احجز جلسة</a>
+    <div class="mark"><span id="brand"></span><span>.</span></div>
+    <a class="top-link" data-cta id="ctaShort"></a>
   </div>
 </header>
 
 <div class="wrap">
   <div class="hero" id="hero">
-    <p class="eyebrow rise d1">للمحامي الذي يعمل وحده على قضية كبيرة</p>
+    <p class="eyebrow rise d1" id="eyebrow"></p>
 
-    <div class="figure rise d2">3,000,000</div>
-    <p class="figure-label rise d2">ريال — قيمة القضية</p>
+    <div class="figure rise d2" id="figure"></div>
+    <p class="figure-label rise d2" id="figureNote"></p>
 
-    <h1 class="claim rise d3">والفارق بين ربحها وخسارتها قد يكون <b>تفصيلاً واحداً فات في وقته.</b></h1>
+    <h1 class="claim rise d3" id="claim"></h1>
 
-    <p class="lede rise d4">أداة تُبنى لقضيتك وحدها — تعرف وقائعها، وتحفظ نصوصها، وتُمسك ما يفلت منك.</p>
+    <p class="lede rise d4" id="lede"></p>
 
     <div class="btn-row rise d5">
-      <a class="btn" data-cta>احجز جلسة تحديد النطاق</a>
-      <span class="btn-note">نصف ساعة · بلا التزام</span>
+      <a class="btn" data-cta id="ctaMain"></a>
+      <span class="btn-note" id="ctaNote"></span>
     </div>
   </div>
 </div>
@@ -411,28 +411,58 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;
 
 <div class="wrap">
   <div class="close reveal">
-    <h2>احجز جلسة تحديد النطاق</h2>
-    <p class="sec-sub">نصف ساعة. تصف موضوعك، وتخرج بتصور واضح لما ستُبنى عليه الأداة — وبعرض محدد.</p>
-    <a class="btn" data-cta>ابدأ من هنا</a>
+    <h2 id="closeTitle"></h2>
+    <p class="sec-sub" id="closeSub"></p>
+    <a class="btn" data-cta id="ctaEnd"></a>
   </div>
 </div>
 
 <footer>
   <div class="wrap">
-    <div class="slot">مساحة الهوية والتواصل</div>
-    <p class="legal">الأداة تسند عمل المحامي ولا تحل محل حكمه المهني. كل مخرج مسودة للمراجعة، والقرار والمسؤولية المهنية تبقى له.</p>
+    <div class="slot" id="footerSlot"></div>
+    <p class="legal" id="legal"></p>
   </div>
 </footer>
 
 <script>
-/* ═══════════════════════════════════════════
+/* ═══════════════════════════════════════════════════════
    الإعدادات — عدّل هنا فقط
-   ═══════════════════════════════════════════ */
+   ═══════════════════════════════════════════════════════ */
 
-// رابط التواصل — واتساب أو بريد أو صفحة حجز
-const CONTACT_URL = "";   // مثال: "https://wa.me/9665xxxxxxxx"
+const CFG = {
 
-/* ═══════════════════════════════════════════ */
+  // ── التواصل ───────────────────────────────────────────
+  contactUrl : "",                    // "https://wa.me/9665xxxxxxxx"
+
+  // ── الهوية ────────────────────────────────────────────
+  brand      : "أداة القضية",         // الاسم في الترويسة
+  footerSlot : "مساحة الهوية والتواصل", // التذييل — استبدله باسمك ووسيلة تواصلك
+
+  // ── نداء الفعل ────────────────────────────────────────
+  ctaShort   : "احجز جلسة",                    // زر الترويسة
+  ctaMain    : "احجز جلسة تحديد النطاق",       // زر البطل
+  ctaNote    : "نصف ساعة · بلا التزام",        // تحت زر البطل
+  ctaEnd     : "ابدأ من هنا",                  // زر الخاتمة
+
+  // ── البطل ─────────────────────────────────────────────
+  eyebrow    : "للمحامي الذي يعمل وحده على قضية كبيرة",
+  figure     : "3,000,000",
+  figureNote : "ريال — قيمة القضية",
+  claim      : "والفارق بين ربحها وخسارتها قد يكون",
+  claimBold  : "تفصيلاً واحداً فات في وقته.",
+  lede       : "أداة تُبنى لقضيتك وحدها — تعرف وقائعها، وتحفظ نصوصها، وتُمسك ما يفلت منك.",
+
+  // ── الخاتمة ───────────────────────────────────────────
+  closeTitle : "احجز جلسة تحديد النطاق",
+  closeSub   : "نصف ساعة. تصف موضوعك، وتخرج بتصور واضح لما ستُبنى عليه الأداة — وبعرض محدد.",
+
+  // ── التذييل ───────────────────────────────────────────
+  legal      : "الأداة تسند عمل المحامي ولا تحل محل حكمه المهني. كل مخرج مسودة للمراجعة، والقرار والمسؤولية المهنية تبقى له."
+};
+
+/* ═══════════════════════════════════════════════════════
+   ما بعد هذا السطر لا يحتاج تعديلاً
+   ═══════════════════════════════════════════════════════ */
 
 const SLIPS = [
   {
@@ -482,10 +512,22 @@ const io = new IntersectionObserver(es => {
 }, { threshold: .12, rootMargin: "0px 0px -60px 0px" });
 document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 
+/* ── تعبئة النصوص ──────────────────────── */
+const put = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+
+["brand","footerSlot","ctaShort","ctaMain","ctaNote","ctaEnd",
+ "eyebrow","figure","figureNote","lede","closeTitle","closeSub","legal"]
+  .forEach(k => put(k, CFG[k]));
+
+document.getElementById("claim").innerHTML =
+  `${CFG.claim} <b>${CFG.claimBold}</b>`;
+
+document.title = CFG.brand;
+
 /* ── تطبيق رابط التواصل ────────────────── */
 document.querySelectorAll("[data-cta]").forEach(a => {
-  if (CONTACT_URL) { a.href = CONTACT_URL; a.target = "_blank"; a.rel = "noopener"; }
-  else { a.href = "#"; a.setAttribute("aria-disabled", "true"); a.title = "أضف CONTACT_URL في أعلى الملف"; }
+  if (CFG.contactUrl) { a.href = CFG.contactUrl; a.target = "_blank"; a.rel = "noopener"; }
+  else { a.href = "#"; a.setAttribute("aria-disabled", "true"); a.title = "أضف contactUrl في أعلى الملف"; }
 });
 </script>
 </body>
