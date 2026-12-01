@@ -123,7 +123,7 @@ button{font-family:inherit;cursor:pointer}
 .face.fr{transform:rotateY(180deg)}
 .slot.settled .flipper{transform:scale(var(--cs))}.slot.settled .face.bk{display:none}.slot.settled .face.fr{transform:none}
 .face .card{position:absolute;top:0;left:0;transform:none;background:transparent;filter:none;color:#15130e}
-.row .slot{order:-1}
+.row{justify-content:center}.row .slot{order:-1;margin:0}
 .todo{margin:14px 0 0;background:linear-gradient(100deg,#e8c978,#c9a052);color:#2a1d02;border-radius:16px;padding:12px 16px;font-weight:900;font-size:19px;line-height:1.6;box-shadow:0 6px 18px rgba(201,160,82,.3);animation:slin .5s}
 .center{display:flex;flex-direction:column;align-items:center;gap:14px;padding:6px 0}
 .hint.big{font-size:18px;color:var(--gold2);font-weight:800}
@@ -133,7 +133,26 @@ button{font-family:inherit;cursor:pointer}
 @keyframes slin{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:none}}
 .zoom{position:fixed;inset:0;z-index:130;background:rgba(3,8,18,.95);display:flex;align-items:center;justify-content:center}
 .zoom .zc{position:relative}
-.drawer{position:fixed;left:0;right:0;bottom:0;top:12%;z-index:110;background:#0b1a2f;border-top:2px solid var(--gold2);border-radius:22px 22px 0 0;padding:16px;overflow:auto;animation:up .45s cubic-bezier(.2,.8,.2,1);box-shadow:0 -20px 50px rgba(0,0,0,.6)}
+.dback{position:fixed;inset:0;z-index:105;background:rgba(2,6,16,.72);backdrop-filter:blur(3px);animation:fd .3s}
+@keyframes fd{from{opacity:0}}
+.drawer{position:fixed;left:50%;bottom:0;top:8%;width:min(100%,780px);transform:translateX(-50%);z-index:110;background:linear-gradient(180deg,#10223f,#0a172b);border:1px solid var(--gold);border-bottom:0;border-radius:26px 26px 0 0;padding:0;overflow:auto;animation:up .45s cubic-bezier(.2,.8,.2,1);box-shadow:0 -24px 60px rgba(0,0,0,.65)}
+.dh{position:sticky;top:0;z-index:2;background:linear-gradient(180deg,#16294a,#10223f);border-bottom:1px solid var(--line);padding:14px 16px 10px;border-radius:26px 26px 0 0}
+.dh h3{font-size:23px;font-weight:900;display:flex;justify-content:space-between;align-items:center;margin:0 0 8px}.dh h3 small{display:block;font-size:14px;color:#9fb0cf;font-weight:700}
+.dh .stats{margin-top:0}
+.db{padding:14px 16px 40px}
+.rr{display:flex;gap:12px;background:rgba(255,255,255,.05);border:1px solid rgba(232,201,120,.22);border-radius:18px;padding:12px;margin:10px 0}
+.rr.hl{border-color:var(--gold2);background:rgba(232,201,120,.14);animation:hl2 1.4s 2}
+@keyframes hl2{50%{box-shadow:0 0 0 5px rgba(232,201,120,.35)}}
+.rn{flex:none;width:44px;height:44px;border-radius:14px;background:linear-gradient(160deg,#e8c978,#b98c3a);color:#2a1d02;font-weight:900;font-size:22px;display:flex;align-items:center;justify-content:center}
+.rb{flex:1;min-width:0}.rt{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:18px;flex-wrap:wrap}
+.tag{font-size:14px;font-weight:900;border-radius:99px;padding:3px 10px}.tag.ok{background:rgba(58,165,107,.3);color:#9df0c3}.tag.no{background:rgba(208,70,59,.3);color:#ffb3a8}
+.rs{color:#b8c6e0;font-size:15px;margin:3px 0 7px}
+.rc{display:flex;gap:6px;flex-wrap:wrap}.rc .chp{font-size:14px;padding:3px 10px}
+.rbal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:9px;font-size:13px;color:#9fb0cf}
+.rbal i{display:block;height:7px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:3px}.rbal u{display:block;height:100%;border-radius:9px;text-decoration:none}
+.rbal .m u{background:#5aa0ff}.rbal .t u{background:#34c3b0}
+.empty{text-align:center;color:#9fb0cf;padding:34px 10px;line-height:2}.empty i{display:block;font-style:normal;font-size:48px}
+.hh{font-weight:900;color:var(--gold2);margin:18px 0 6px;font-size:18px}
 @keyframes up{from{transform:translateY(100%)}}
 .drawer h3{font-size:22px;font-weight:900;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
 .drawer .x{background:none;border:1px solid var(--line);color:#fff;border-radius:10px;font-size:20px;padding:2px 12px}
@@ -146,7 +165,7 @@ button{font-family:inherit;cursor:pointer}
 .addrow{display:flex;gap:8px}.addrow input{flex:1;min-width:0;background:#0a1630;border:1px solid var(--gold2);border-radius:14px;color:#fff;font-family:inherit;font-size:20px;padding:12px}
 .avs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.avs button{font-size:28px;background:#0a1630;border:2px solid transparent;border-radius:12px;padding:4px 8px}.avs button.on{border-color:var(--gold2);background:#16294a}
 .vals{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.vals div{background:linear-gradient(160deg,rgba(232,201,120,.16),rgba(255,255,255,.04));border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center;font-weight:800;line-height:1.6;font-size:16px}.vals i{display:block;font-style:normal;font-size:30px;margin-bottom:2px}
-.modes{display:grid;gap:10px;margin:12px 0}.mode{display:block!important;width:100%;background:rgba(255,255,255,.06);border:2px solid var(--line);border-radius:18px;padding:14px;text-align:right;color:#fff;font-family:inherit;line-height:1.7;transition:.25s}.mode b{display:block;margin-bottom:4px;font-size:20px;color:var(--gold2)}.mode span{display:block;font-size:16px;color:#c9d4ea}.mode.on{border-color:var(--gold2);background:rgba(232,201,120,.16);box-shadow:0 0 0 4px rgba(232,201,120,.2)}
+.umodes{display:grid;gap:10px;margin:12px 0}.umode{display:block!important;width:100%;background:rgba(255,255,255,.06);border:2px solid var(--line);border-radius:18px;padding:14px;text-align:right;color:#fff;font-family:inherit;line-height:1.7;transition:.25s}.umode b{display:block;margin-bottom:4px;font-size:20px;color:var(--gold2)}.umode span{display:block;font-size:16px;color:#c9d4ea}.umode.on{border-color:var(--gold2);background:rgba(232,201,120,.16);box-shadow:0 0 0 4px rgba(232,201,120,.2)}
 .vis{font-size:18px;line-height:1.9;color:#d5deef;margin:8px 0}.ins{margin:12px 0}.ins li{background:rgba(255,255,255,.06);border-radius:12px;padding:10px 12px;margin:7px 0;line-height:1.7;list-style:none}
 details.how{margin:10px 0}details.how summary{font-weight:900;font-size:18px;cursor:pointer;color:var(--gold2)}
 .motto{text-align:center;color:var(--gold2);font-weight:900;font-size:19px;margin:6px 0 2px}
@@ -172,8 +191,8 @@ details.how{margin:10px 0}details.how summary{font-weight:900;font-size:18px;cur
 .optb:hover{border-color:var(--gold2)}.optb.sel{border-color:var(--gold2);background:rgba(232,201,120,.18);box-shadow:0 0 0 3px rgba(232,201,120,.3)}
 .optb .on{flex:1;font-weight:900;font-size:18px}.optb .nums{display:flex;gap:6px}
 .n3{min-width:50px;text-align:center;border-radius:10px;padding:4px 6px;font-weight:900;font-size:18px;line-height:1.2}
-.n3 small{display:block;font-size:13px;font-weight:700;opacity:.8}
-.n3.m{background:#1d3f78}.n3.t{background:#14756a}.n3.s{background:#8a6a24}.up{color:#ffb3a8}.dn{color:#a8f0c6}
+.n3 s{opacity:.7;text-decoration:line-through;margin-inline-start:2px}.n3 small{display:block;font-size:13px;font-weight:700;opacity:.8}
+.n3.m{background:#1d3f78}.n3.t{background:#14756a}.n3.s{background:#8a6a24}.n3.up{color:#ffb3a8}.n3.dn{color:#a8f0c6}
 /* الجداول */
 table.tb{width:100%;border-collapse:collapse;margin:8px 0;font-size:16px}
 .tb th{background:rgba(255,255,255,.1);padding:7px 6px;font-size:14px;color:#cdd8ee}
@@ -189,14 +208,20 @@ table.tb{width:100%;border-collapse:collapse;margin:8px 0;font-size:16px}
 .verdict.ok{background:rgba(58,165,107,.25);border:2px solid var(--ok)}.verdict.no{background:rgba(208,70,59,.2);border:2px solid var(--bad)}
 /* أسفل */
 .dock{position:fixed;bottom:0;left:0;right:0;z-index:50;background:linear-gradient(0deg,#050b18 60%,rgba(5,11,24,0));padding:14px 14px calc(14px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:10px}
+.dock .btn{flex:1 1 auto;max-width:440px}
 .btn{background:linear-gradient(180deg,#e8c978,#c9a052);color:#2a1d02;border:0;border-radius:16px;font-weight:900;font-size:21px;padding:14px 30px;min-width:220px;box-shadow:0 6px 20px rgba(201,160,82,.4)}
 .btn:disabled{opacity:.4;box-shadow:none}.btn.alt{background:#24385f;color:#fff;box-shadow:none;min-width:0;padding:14px 20px}
 .btn.big{font-size:23px;padding:16px 36px}
 /* غطاء التمرير */
-.curtain{position:fixed;inset:0;z-index:100;background:radial-gradient(900px 600px at 50% 0,#1d3a63,#060d1c);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;padding:20px;text-align:center;overflow:auto}
-.curtain .av{font-size:80px}.curtain h2{font-size:30px;font-weight:900}.curtain p{color:#b8c6e0;max-width:460px;line-height:1.8}
-.curtain .cc{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}.curtain .btn{min-width:150px}
-.curtain .cost{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 18px;font-size:19px}
+.curtain{position:fixed;inset:0;z-index:100;background:radial-gradient(900px 600px at 50% 0,#1d3a63,#060d1c);display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}
+.cpanel{width:min(100%,520px);background:linear-gradient(180deg,#12264a,#0a172b);border:1px solid var(--gold);border-radius:28px;padding:26px 20px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6);display:flex;flex-direction:column;align-items:center;gap:14px;animation:slin .45s}
+.curtain .av{font-size:84px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,rgba(232,201,120,.28),rgba(232,201,120,0));display:flex;align-items:center;justify-content:center;border:2px solid var(--gold)}
+.curtain h2{font-size:28px;font-weight:900}.curtain p{color:#b8c6e0;line-height:1.8;font-size:18px}
+.curtain .cc{display:flex;gap:12px;width:100%}.curtain .cc .btn{flex:1;min-width:0;max-width:none}
+.curtain .cost{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:16px;padding:12px 16px;font-size:19px;line-height:1.8;width:100%}
+.curtain .cost .chips{justify-content:center;margin:8px 0 0}
+.cdots{display:flex;gap:8px}.cdots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.2)}.cdots i.on{background:var(--gold2)}.cdots i.dn{background:var(--ok)}
+.curtain .lock{font-size:15px;color:#8fa0c2}
 /* السجل */
 .sheet{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px 14px}
 .sheet summary{font-weight:900;cursor:pointer;font-size:18px}
@@ -344,7 +369,7 @@ function flipCard(key){
   const sc=Math.min(innerWidth*.94/238,(innerHeight-40)/333,2.6);
   const z=document.createElement('div');z.className='zoom';z.onclick=()=>z.remove();
   z.innerHTML=`<div class="zc" style="width:${238*sc}px;height:${333*sc}px"><div style="position:absolute;top:0;right:0;transform:scale(${sc});transform-origin:top right;width:238px;height:333px">${el.outerHTML}</div></div>`;
-  document.body.appendChild(z);buzz()}
+  z.insertAdjacentHTML('beforeend','<div style="position:absolute;top:14px;left:14px;z-index:2"><button class="menu" aria-label="إغلاق">✕</button></div><div style="position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#8fa0c2;font-size:15px">اضغط في أي مكان للإغلاق</div>');document.body.appendChild(z);buzz()}
 function flipBtn(key,lab){return `<button class="btn big" onclick="flipCard('${key}')">🎴 ${lab||'اقلب البطاقة'}</button>`}
 const RAIL=['ظروف','جماعي','قرار','كشف','فردي','حصيلة'];
 function rail(){const ix={mod:0,group:1,decide:2,reveal:3,solo:4,summary:5}[G.phase];return `<div class="rail">${RAIL.map((_,i)=>`<i class="${i<ix?'dn':i===ix?'cu':''}"></i>`).join('')}</div><div class="rl">${RAIL.map((x,i)=>`<span ${i===ix?'style="color:#fff;font-weight:900"':''}>${x}</span>`).join('')}</div>`}
@@ -374,13 +399,13 @@ function dockBtn(label,act,dis){return `<button class="btn big" ${dis?'disabled'
 function phaseView(){
   const s=G,n=s.n,m=D.mods[s.mod];
   if(s.phase==='mod'){const key=K('mod'),op=UI.open[key];
-    return {html:rail()+`<h2>ظروف الجولة ${s.round}</h2>`+(op?`<div class="sub"><b>«${m.name}»</b> — ${m.story}</div><div class="row"><div class="col"><div class="note">${m.note}</div><div class="chips">${modEffects(s.mod)}</div><div class="note">الشريط في البطاقة يحوّل كل رقم مطبوع إلى كلفته في هذه الجولة. <b>اللعبة تحسبه لكم تلقائيًا</b>. اضغطوا على البطاقة لتكبيرها.</div></div>${slot('m'+s.mod,'mod',key)}</div>`:`<div class="sub">اسحبوا بطاقة الظروف: ما الذي ينتظر ${D.fam} هذا الشهر؟</div><div class="center">${slot('m'+s.mod,'mod',key)}<div class="hint big">اضغط البطاقة لتقلبها</div></div>`),
+    return {html:rail()+`<h2>ظروف الجولة ${s.round}</h2>`+(op?`<div class="sub"><b>«${m.name}»</b> — ${m.story}</div><div class="row"><div class="col"><div class="note">${m.note}</div><div class="chips">${modEffects(s.mod)}</div><div class="note">الشريط في البطاقة يحوّل كل رقم مطبوع إلى كلفته في هذه الجولة. <b>اللعبة تحسبه لكم تلقائيًا</b>. اضغطوا على البطاقة لتكبيرها.</div></div>${slot('m'+s.mod,'mod',key)}</div>`:`<div class="sub">اسحبوا بطاقة الظروف: ما الذي ينتظر ${D.fam} هذا الشهر؟</div><div class="row"><div class="col"><div class="hint big">👆 اضغط البطاقة لتقلبها</div></div>${slot('m'+s.mod,'mod',key)}</div>`),
       dock:op?dockBtn('اكشف البطاقة الجماعية','dispatch({t:\'ADV\'})'):flipBtn(key)}}
   if(s.phase==='group'){const key=K('group'),op=UI.open[key];
     const g=D.grp[s.grp],c=gCost(s.mod,g.option),disc=m.disc||g.mode==='نقاش';
     return {html:rail()+`<h2>النشاط الجماعي</h2>`+(op?`<div class="sub"><b>«${g.text}»</b> — ${g.option.name}</div>
-      <div class="row"><div class="col"><div class="chips">${numChips(c)}</div><div class="note">أرقام الجماعي <b>على كل منضم</b> (بعد الظروف). يلزم انضمام <b>${needOf(n)}</b> على الأقل من ${n}، وإلا فشل ولا يدفع أحد.</div>
-      <div class="note">${disc?'<b>نقاش:</b> تحدثوا أولًا، ثم يختار كل فرد علنًا.':'<b>سري:</b> كل فرد يختار على حدة، وتمرّرون الجهاز بينكم، ثم تُكشف القرارات معًا.'}</div></div>${slot('g'+s.grp,'grp',key)}</div>`:`<div class="sub">نشاط يجمع ${D.fam}... هل يستحق كلفته؟</div><div class="center">${slot('g'+s.grp,'grp',key)}<div class="hint big">اضغط البطاقة لتقلبها</div></div>`),
+      <div class="row"><div class="col"><div class="chips">${numChips(c)}</div>${(c.m!==ri(g.option.money)||c.t!==ri(g.option.time)||c.s!==ri(g.option.sat)+3)?`<div class="note">🔢 المطبوع على البطاقة: مال ${ri(g.option.money)} · وقت ${ri(g.option.time)} · رضا ${ri(g.option.sat)+3}. والأرقام أعلاه هي <b>الفعلية في هذه الجولة بعد الظروف</b>.</div>`:''}<div class="note">أرقام الجماعي <b>على كل منضم</b> (بعد الظروف). يلزم انضمام <b>${needOf(n)}</b> على الأقل من ${n}، وإلا فشل ولا يدفع أحد.</div>
+      <div class="note">${disc?'<b>نقاش:</b> تحدثوا أولًا، ثم يختار كل فرد علنًا.':'<b>سري:</b> كل فرد يختار على حدة، وتمرّرون الجهاز بينكم، ثم تُكشف القرارات معًا.'}</div></div>${slot('g'+s.grp,'grp',key)}</div>`:`<div class="sub">نشاط يجمع ${D.fam}... هل يستحق كلفته؟</div><div class="row"><div class="col"><div class="hint big">👆 اضغط البطاقة لتقلبها</div></div>${slot('g'+s.grp,'grp',key)}</div>`),
       dock:op?dockBtn('ابدأ القرار','dispatch({t:\'ADV\'})'):flipBtn(key)}}
   if(s.phase==='decide'){
     const g=D.grp[s.grp],c=gCost(s.mod,g.option),disc=m.disc||g.mode==='نقاش';
@@ -401,10 +426,10 @@ function phaseView(){
     const e=s.solo[s.si],c=D.solo[e.card],nm=s.names[e.p],key=K('solo'+s.si),op=UI.open[key];
     const opts=c.options.map((o,i)=>{const k=sCost(s.mod,o),b={m:ri(o.money),t:ri(o.time),s:ri(o.sat)};
       const cl=(v,b2)=>v>b2?'up':v<b2?'dn':'';
-      return `<button class="optb ${UI.sel===i?'sel':''}" onclick="UI.sel=${i};buzz();render()"><span class="on">${o.name}</span><span class="nums"><span class="n3 m ${cl(k.m,b.m)}">${k.m<0?'+'+(-k.m):k.m}<small>مال</small></span><span class="n3 t ${cl(k.t,b.t)}">${k.t}<small>وقت</small></span><span class="n3 s">${k.s}<small>رضا</small></span></span></button>`}).join('');
+      return `<button class="optb ${UI.sel===i?'sel':''}" onclick="UI.sel=${i};buzz();render()"><span class="on">${o.name}</span><span class="nums"><span class="n3 m ${cl(k.m,b.m)}">${k.m<0?'+'+(-k.m):k.m}<small>مال${k.m!==b.m?' <s>'+(b.m<0?'+'+(-b.m):b.m)+'</s>':''}</small></span><span class="n3 t ${cl(k.t,b.t)}">${k.t}<small>وقت${k.t!==b.t?' <s>'+b.t+'</s>':''}</small></span><span class="n3 s">${k.s}<small>رضا${k.s!==b.s?' <s>'+b.s+'</s>':''}</small></span></span></button>`}).join('');
     const pls=s.solo.map((x,i)=>`<span class="chp ${i<s.si?'ok':''}" style="${i===s.si?'outline:2px solid #fff':''}">${s.names[x.p]}${i<s.si?' ✓':''}</span>`).join('');
-    return {html:rail()+`<h2>${AVX(e.p)} ${nm}: بطاقتك الفردية</h2><div class="chips">${pls}</div>`+(op?`<div class="sub">«${c.text}» — اختر خيارًا واحدًا. الأرقام محسوبة بعد الظروف.</div>
-      <div class="row"><div class="col">${opts}<div class="hint">الأحمر: كلفة أعلى من المطبوع · الأخضر: أقل.</div></div>${slot('s'+e.card,'solo',key)}</div>`:`<div class="sub">يا ${nm}، اسحب بطاقة من الكومة.</div><div class="center">${slot('s'+e.card,'solo',key)}<div class="hint big">اضغط البطاقة لتقلبها</div></div>`),
+    return {html:rail()+`<h2>${AVX(e.p)} ${nm}: بطاقتك الفردية</h2><div class="chips">${pls}</div>`+(op?`<div class="sub">«${c.text}» — اختر خيارًا واحدًا.</div><div class="note">🔢 <b>الأرقام الكبيرة</b> هي ما ستدفعونه فعليًا في هذه الجولة بعد الظروف. الرقم المشطوب هو المطبوع على البطاقة.</div>
+      <div class="row"><div class="col">${opts}<div class="hint">الأحمر: أعلى من المطبوع · الأخضر: أقل · بلا لون: كما هو.</div></div>${slot('s'+e.card,'solo',key)}</div>`:`<div class="sub">يا ${nm}، اسحب بطاقة من الكومة.</div><div class="row"><div class="col"><div class="hint big">👆 اضغط البطاقة لتقلبها</div></div>${slot('s'+e.card,'solo',key)}</div>`),
       dock:op?dockBtn('اعتماد الاختيار','dispatch({t:\'PICK\',o:UI.sel})',UI.sel===null):flipBtn(key,'اسحب البطاقة')}}
   if(s.phase==='summary'){
     const r=s.rd,g=D.grp[r.grp],nm=i=>s.names[i];
@@ -430,7 +455,7 @@ function phaseView(){
       dock:dockBtn('بطاقة الحوار الختامية','dispatch({t:\'ADV\'})')}}
   if(s.phase==='final'){
     const f=D.fin[s.fin],key=K('final'),op=UI.open[key];
-    return {html:`<h2>حوار ختام الموسم</h2><div class="sub">المحور الأكثر ظهورًا هذا الموسم: <b>${s.fin}</b></div>`+(op?`<div class="row"><div class="col"><div class="note"><b>${f.question}</b></div><div class="note">الغاية: ${f.goal}<br>${f.facilitator}</div></div>${slot('f'+s.fin,'fin',key)}</div>`:`<div class="center">${slot('f'+s.fin,'fin',key)}<div class="hint big">اضغط البطاقة لتقلبها</div></div>`),
+    return {html:`<h2>حوار ختام الموسم</h2><div class="sub">المحور الأكثر ظهورًا هذا الموسم: <b>${s.fin}</b></div>`+(op?`<div class="row"><div class="col"><div class="note"><b>${f.question}</b></div><div class="note">الغاية: ${f.goal}<br>${f.facilitator}</div></div>${slot('f'+s.fin,'fin',key)}</div>`:`<div class="row"><div class="col"><div class="hint big">👆 اضغط البطاقة لتقلبها</div></div>${slot('f'+s.fin,'fin',key)}</div>`),
       dock:op?dockBtn('إنهاء الموسم','dispatch({t:\'ADV\'})'):flipBtn(key,'اكشف سؤال الحوار')}}
   if(s.phase==='seasonEnd'){
     const rows=s.hist.map(h=>`<tr><td>الموسم ${h.season}</td><td>${nf(h.m)}</td><td>${nf(h.t)}</td><td>${nf(h.u)}</td><td>${nf(h.r)}</td><td>${nf(h.z)}</td><td><b>${nf(h.comp)}</b></td><td>${h.ok?'✓':'—'}</td></tr>`).join('');
@@ -454,16 +479,20 @@ function insights(s){
   return `<div class="note"><b>${hd}</b><ul class="ins">${L.map(x=>'<li>'+x+'</li>').join('')}</ul><b>${q}</b></div>`}
 function sheet(){
   if(!UI.sheetOpen)return '';
-  const rows=G.log.map((r,i)=>`<tr class="${i===G.log.length-1&&G.phase==='summary'?'hl':''}"><td>${r.r}</td><td>${D.mods[r.mod].name}</td><td>${D.grp[r.grp].text}</td><td>${r.held?r.joined.length+' ✓':r.joined.length+' ✗'}</td><td>${r.tm}</td><td>${r.tt}</td><td>${r.sat}</td><td>${r.after[0]}</td><td>${r.after[1]}</td></tr>`).join('')||'<tr><td colspan="9">لم تُلعب جولة بعد</td></tr>';
-  const hist=G.hist.length?`<h3 style="margin-top:14px">المواسم السابقة</h3><table class="tb"><tr><th>الموسم</th><th>حصيلة</th><th>نجاح</th></tr>${G.hist.map(h=>`<tr><td>${h.season}</td><td>${nf(h.comp)}</td><td>${h.ok?'✓':'—'}</td></tr>`).join('')}</table>`:'';
-  return `<div class="drawer"><h3>📋 ورقة ${D.fam} · الموسم ${G.season}<button class="x" onclick="UI.sheetOpen=false;render()">✕</button></h3><div style="overflow-x:auto"><table class="tb" style="min-width:560px;font-size:14px"><tr><th>ج</th><th>الظروف</th><th>الجماعي</th><th>منضمون</th><th>مال</th><th>وقت</th><th>رضا</th><th>رصيد مال</th><th>رصيد وقت</th></tr>${rows}</table></div>${hist}</div>`}
+  const rows=G.log.map((r,i)=>{const hl=i===G.log.length-1&&G.phase==='summary';
+    return `<div class="rr ${hl?'hl':''}"><div class="rn">${r.r}</div><div class="rb"><div class="rt"><b>${D.mods[r.mod].name}</b><span class="tag ${r.held?'ok':'no'}">${r.held?'قام النشاط':'فشل النشاط'} · ${r.joined.length}/${G.n}</span></div>
+      <div class="rs">${D.grp[r.grp].text}</div><div class="rc"><span class="chp m">مال −${r.tm}</span><span class="chp t">وقت −${r.tt}</span><span class="chp s">رضا +${r.sat}</span></div>
+      <div class="rbal"><div class="m">رصيد المال ${r.after[0]} / ${G.cap}<i><u style="width:${100*r.after[0]/G.cap}%"></u></i></div><div class="t">رصيد الوقت ${r.after[1]} / ${G.cap}<i><u style="width:${100*r.after[1]/G.cap}%"></u></i></div></div></div></div>`}).join('')
+    ||`<div class="empty"><i>📋</i>ستمتلئ هذه الورقة تلقائيًا بعد كل جولة.<br>لا تحتاجون إلى كتابة شيء.</div>`;
+  const hist=G.hist.length?`<div class="hh">المواسم السابقة</div>`+G.hist.map(h=>`<div class="rr"><div class="rn">${h.season}</div><div class="rb"><div class="rt"><b>الحصيلة ${nf(h.comp)}</b><span class="tag ${h.ok?'ok':'no'}">${h.ok?'نجح':'لم ينجح'}</span></div><div class="rs">ميزانية ${nf(h.m)} · وقت ${nf(h.t)} · ${D.terms.ulfa} ${nf(h.u)} · رضا ${nf(h.r)} · اتزان ${nf(h.z)}</div></div></div>`).join(''):'';
+  return `<div class="dback" onclick="UI.sheetOpen=false;render()"></div><div class="drawer"><div class="dh"><h3><span>📋 ورقة ${D.fam}<small>الموسم ${G.season} · تُسجَّل تلقائيًا</small></span><button class="menu" onclick="UI.sheetOpen=false;render()" aria-label="إغلاق">✕</button></h3>${stats()}</div><div class="db">${rows}${hist}</div></div>`}
 function setupView(){
   const saved=localStorage.getItem(KEY);
   if(UI.step==='welcome')return `<div class="setup"><h1>⚖️ <b>${D.brand}</b></h1><div class="motto">${D.vision.motto}</div>
    <p class="vis">${D.vision.text}</p>
    <p style="font-weight:900;color:#fff;margin-top:10px">كيف ستستخدمونها؟</p>
-   <div class="modes"><button class="mode ${UI.mode==='counselor'?'on':''}" onclick="UI.mode='counselor';render()"><b>${D.modes.counselor.t}</b><span>${D.modes.counselor.d}</span></button>
-   <button class="mode ${UI.mode==='home'?'on':''}" onclick="UI.mode='home';render()"><b>${D.modes.home.t}</b><span>${D.modes.home.d}</span></button></div>
+   <div class="umodes"><button class="umode ${UI.mode==='counselor'?'on':''}" onclick="UI.mode='counselor';render()"><b>${D.modes.counselor.t}</b><span>${D.modes.counselor.d}</span></button>
+   <button class="umode ${UI.mode==='home'?'on':''}" onclick="UI.mode='home';render()"><b>${D.modes.home.t}</b><span>${D.modes.home.d}</span></button></div>
    <div class="vals"><div><i>⚖️</i>لكل قرار ثمنان: مال ووقت</div><div><i>🤝</i>قرار الفرد يصنع حال ${D.fam} كلها</div><div><i>🧭</i>لا قرار صحيح واحد: الصحيح يتبدل بالظرف</div><div><i>🌱</i>لا لوم ولا حكم: تقارنون أنفسكم بأنفسكم</div></div>
    <details class="how"><summary>كيف تُلعب؟ (4 خطوات)</summary><div class="steps3"><div><b>1</b> · كل جولة تبدأ بـ<b>ظروف</b> تغيّر الأسعار والوقت.</div><div><b>2</b> · يظهر <b>نشاط جماعي</b>: كل فرد يقرر «معهم» أو «لنفسي».</div><div><b>3</b> · من اختار «لنفسي» يسحب <b>بطاقة فردية</b> ويختار منها.</div><div><b>4</b> · بعد 8 جولات تظهر <b>درجات الموسم</b> ثم حوار قصير. وكل الحسابات تلقائية.</div></div></details>
    <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="btn big" style="flex:1" ${UI.mode?'':'disabled'} onclick="UI.step='players';render()">${UI.mode?'ابدأ':'اختاروا طريقة الاستخدام أولًا'}</button>${saved?`<button class="btn alt" onclick="resume()">متابعة اللعبة السابقة</button>`:''}</div></div>`;
@@ -485,10 +514,11 @@ function resume(){try{G=JSON.parse(localStorage.getItem(KEY));UI.open={};render(
 function openCurtain(p){UI.cur=p;UI.ready=false;render()}
 function curtainView(){
   const p=UI.cur,nm=G.names[p],g=D.grp[G.grp],c=gCost(G.mod,g.option);
-  if(!UI.ready)return `<div class="curtain"><div class="av">${AVX(p)}</div><h2>سلّم الجهاز إلى ${nm}</h2><p>بقية اللاعبين لا ينظرون. حين تصبح جاهزًا اضغط الزر.</p><button class="btn big" onclick="UI.ready=true;render()">أنا ${nm}، جاهز</button></div>`;
-  return `<div class="curtain"><div class="av">${AVX(p)}</div><h2>${nm}: معهم أم لنفسي؟</h2><div class="cost">«${g.text}»<br>على كل منضم: مال ${c.m} · وقت ${c.t} · رضا ${c.s}</div>
+  const dots=`<div class="cdots">${G.names.map((_,i)=>`<i class="${G.dec[i]!==null?'dn':i===p?'on':''}"></i>`).join('')}</div>`;
+  if(!UI.ready)return `<div class="curtain"><div class="cpanel">${dots}<div class="av">${AVX(p)}</div><h2>سلّم الجهاز إلى ${nm}</h2><p>بقية اللاعبين لا ينظرون. حين تصبح جاهزًا اضغط الزر.</p><button class="btn big" style="width:100%;max-width:none" onclick="UI.ready=true;render()">أنا ${nm}، جاهز</button><div class="lock">🔒 قرارك سري حتى يكتمل الجميع</div></div></div>`;
+  return `<div class="curtain"><div class="cpanel">${dots}<div class="av">${AVX(p)}</div><h2>${nm}: معهم أم لنفسي؟</h2><div class="cost">«${g.text}»<div class="chips">${numChips(c)}</div></div>
    <p>يلزم ${needOf(G.n)} منضمين على الأقل. إن اخترت «لنفسي» فستسحب بطاقة فردية.</p>
-   <div class="cc"><button class="btn" onclick="pickDec(true)">معهم ✋</button><button class="btn alt" style="min-width:150px" onclick="pickDec(false)">لنفسي ✊</button></div></div>`}
+   <div class="cc"><button class="btn" onclick="pickDec(true)">✋ معهم</button><button class="btn alt" style="padding:14px" onclick="pickDec(false)">✊ لنفسي</button></div></div></div>`}
 function pickDec(v){const p=UI.cur;UI.cur=null;UI.ready=false;dispatch({t:'DEC',p,v});}
 /* التصيير مع حركة الأرصدة */
 let lastBal=null;
@@ -506,7 +536,7 @@ function render(){
 }
 function tween(el,a,b){const t0=performance.now(),d=Math.abs(b-a)*40+300;const sm=el.querySelector('small').outerHTML;
   (function f(t){const k=Math.min(1,(t-t0)/d);el.innerHTML=Math.round(a+(b-a)*k)+sm;if(k<1)requestAnimationFrame(f)})(t0)}
-function fitCards(){const w=Math.min(innerWidth,560);document.documentElement.style.setProperty('--cs',Math.max(.8,Math.min(1.45,(w-80)/238)).toFixed(2))}
+function fitCards(){const w=Math.min(innerWidth,560),h=innerHeight;document.documentElement.style.setProperty('--cs',Math.max(.75,Math.min(1.45,(w-80)/238,(h-300)/333)).toFixed(2))}
 addEventListener('resize',fitCards);fitCards();
 render();
 </script>
