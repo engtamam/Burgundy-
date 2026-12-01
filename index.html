@@ -124,6 +124,8 @@ button{font-family:inherit;cursor:pointer}
 .slot.settled .flipper{transform:scale(var(--cs))}.slot.settled .face.bk{display:none}.slot.settled .face.fr{transform:none}
 .face .card{position:absolute;top:0;left:0;transform:none;background:transparent;filter:none;color:#15130e}
 .row{justify-content:center}.row .slot{order:-1;margin:0}
+.infolink{background:none;border:0;color:var(--gold2);font-family:inherit;font-weight:800;font-size:15px;text-decoration:underline;padding:6px 0;min-height:40px}
+.pop{position:fixed;inset:0;z-index:140;background:rgba(2,6,16,.7);display:flex;align-items:flex-end;justify-content:center;padding:16px;animation:fd .25s}.pbox{width:min(100%,460px);background:#12264a;border:1px solid var(--gold);border-radius:22px;padding:20px;line-height:1.9;font-size:18px;animation:slin .35s}.pbox b{color:var(--gold2)}.pbox p{margin:8px 0}.pbox small{color:#8fa0c2}
 .todo{margin:14px 0 0;background:linear-gradient(100deg,#e8c978,#c9a052);color:#2a1d02;border-radius:16px;padding:12px 16px;font-weight:900;font-size:19px;line-height:1.6;box-shadow:0 6px 18px rgba(201,160,82,.3);animation:slin .5s}
 .center{display:flex;flex-direction:column;align-items:center;gap:14px;padding:6px 0}
 .hint.big{font-size:18px;color:var(--gold2);font-weight:800}
@@ -156,6 +158,7 @@ button{font-family:inherit;cursor:pointer}
 @keyframes up{from{transform:translateY(100%)}}
 .drawer h3{font-size:22px;font-weight:900;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
 .drawer .x{background:none;border:1px solid var(--line);color:#fff;border-radius:10px;font-size:20px;padding:2px 12px}
+.pend{color:var(--gold2);font-weight:900}
 .tb tr.hl td{background:rgba(232,201,120,.22);animation:hl 1.6s 2}
 @keyframes hl{50%{background:rgba(232,201,120,.5)}}
 .plist{display:flex;flex-direction:column;gap:8px;margin:12px 0}
@@ -391,6 +394,9 @@ function todo(){const s=G,p=s.phase,op=k=>UI.open[K(k)];let t='';
   else if(p==='final')t=op('final')?'💬 تحاوروا حول السؤال، ثم أنهوا الموسم':flip;
   else if(p==='seasonEnd')t='🎯 اختاروا: موسم جديد أو لعبة جديدة';
   return `<div class="todo">${t}</div>`}
+function infoLink(){return `<button class="infolink" onclick="showInfo()">ℹ️ لماذا تختلف الأرقام عن البطاقة؟</button>`}
+function showInfo(){const m=D.mods[G.mod];const d=document.createElement('div');d.className='pop';d.onclick=()=>d.remove();
+  d.innerHTML=`<div class="pbox"><b>ظروف هذه الجولة: «${m.name}»</b><p>الأرقام المطبوعة على البطاقات ثابتة، لكن ظروف كل جولة تغيّر ما تدفعونه فعليًا. لذلك الأرقام الكبيرة هنا هي <b>الفعلية</b>، والرقم المشطوب هو المطبوع على البطاقة. وحسابها تلقائي.</p><small>اضغط في أي مكان للإغلاق</small></div>`;document.body.appendChild(d)}
 function modEffects(mid){const m=D.mods[mid],a=[];
   a.push(`<span class="chp m">التجدد لكل فرد: مال ${m.rg[0]}</span><span class="chp t">وقت ${m.rg[1]}</span>`);
   if(m.sb)a.push(`<span class="chp s">رضا +${m.sb} لكل خيار فردي</span>`);if(m.gsat)a.push(`<span class="chp s">رضا الجماعي +${m.gsat}</span>`);
@@ -404,7 +410,7 @@ function phaseView(){
   if(s.phase==='group'){const key=K('group'),op=UI.open[key];
     const g=D.grp[s.grp],c=gCost(s.mod,g.option),disc=m.disc||g.mode==='نقاش';
     return {html:rail()+`<h2>النشاط الجماعي</h2>`+(op?`<div class="sub"><b>«${g.text}»</b> — ${g.option.name}</div>
-      <div class="row"><div class="col"><div class="chips">${numChips(c)}</div>${(c.m!==ri(g.option.money)||c.t!==ri(g.option.time)||c.s!==ri(g.option.sat)+3)?`<div class="note">🔢 المطبوع على البطاقة: مال ${ri(g.option.money)} · وقت ${ri(g.option.time)} · رضا ${ri(g.option.sat)+3}. والأرقام أعلاه هي <b>الفعلية في هذه الجولة بعد الظروف</b>.</div>`:''}<div class="note">أرقام الجماعي <b>على كل منضم</b> (بعد الظروف). يلزم انضمام <b>${needOf(n)}</b> على الأقل من ${n}، وإلا فشل ولا يدفع أحد.</div>
+      <div class="row"><div class="col"><div class="chips">${numChips(c)}</div>${(c.m!==ri(g.option.money)||c.t!==ri(g.option.time)||c.s!==ri(g.option.sat)+3)?'<div class="hint">'+infoLink()+'</div>':''}<div class="note">أرقام الجماعي <b>على كل منضم</b> (بعد الظروف). يلزم انضمام <b>${needOf(n)}</b> على الأقل من ${n}، وإلا فشل ولا يدفع أحد.</div>
       <div class="note">${disc?'<b>نقاش:</b> تحدثوا أولًا، ثم يختار كل فرد علنًا.':'<b>سري:</b> كل فرد يختار على حدة، وتمرّرون الجهاز بينكم، ثم تُكشف القرارات معًا.'}</div></div>${slot('g'+s.grp,'grp',key)}</div>`:`<div class="sub">نشاط يجمع ${D.fam}... هل يستحق كلفته؟</div><div class="row"><div class="col"><div class="hint big">👆 اضغط البطاقة لتقلبها</div></div>${slot('g'+s.grp,'grp',key)}</div>`),
       dock:op?dockBtn('ابدأ القرار','dispatch({t:\'ADV\'})'):flipBtn(key)}}
   if(s.phase==='decide'){
@@ -427,8 +433,9 @@ function phaseView(){
     const opts=c.options.map((o,i)=>{const k=sCost(s.mod,o),b={m:ri(o.money),t:ri(o.time),s:ri(o.sat)};
       const cl=(v,b2)=>v>b2?'up':v<b2?'dn':'';
       return `<button class="optb ${UI.sel===i?'sel':''}" onclick="UI.sel=${i};buzz();render()"><span class="on">${o.name}</span><span class="nums"><span class="n3 m ${cl(k.m,b.m)}">${k.m<0?'+'+(-k.m):k.m}<small>مال${k.m!==b.m?' <s>'+(b.m<0?'+'+(-b.m):b.m)+'</s>':''}</small></span><span class="n3 t ${cl(k.t,b.t)}">${k.t}<small>وقت${k.t!==b.t?' <s>'+b.t+'</s>':''}</small></span><span class="n3 s">${k.s}<small>رضا${k.s!==b.s?' <s>'+b.s+'</s>':''}</small></span></span></button>`}).join('');
+    const chgS=c.options.some(o=>{const k=sCost(s.mod,o);return k.m!==ri(o.money)||k.t!==ri(o.time)||k.s!==ri(o.sat)});
     const pls=s.solo.map((x,i)=>`<span class="chp ${i<s.si?'ok':''}" style="${i===s.si?'outline:2px solid #fff':''}">${s.names[x.p]}${i<s.si?' ✓':''}</span>`).join('');
-    return {html:rail()+`<h2>${AVX(e.p)} ${nm}: بطاقتك الفردية</h2><div class="chips">${pls}</div>`+(op?`<div class="sub">«${c.text}» — اختر خيارًا واحدًا.</div><div class="note">🔢 <b>الأرقام الكبيرة</b> هي ما ستدفعونه فعليًا في هذه الجولة بعد الظروف. الرقم المشطوب هو المطبوع على البطاقة.</div>
+    return {html:rail()+`<h2>${AVX(e.p)} ${nm}: بطاقتك الفردية</h2><div class="chips">${pls}</div>`+(op?`<div class="sub">«${c.text}» — اختر خيارًا واحدًا. ${chgS?infoLink():''}</div>
       <div class="row"><div class="col">${opts}<div class="hint">الأحمر: أعلى من المطبوع · الأخضر: أقل · بلا لون: كما هو.</div></div>${slot('s'+e.card,'solo',key)}</div>`:`<div class="sub">يا ${nm}، اسحب بطاقة من الكومة.</div><div class="row"><div class="col"><div class="hint big">👆 اضغط البطاقة لتقلبها</div></div>${slot('s'+e.card,'solo',key)}</div>`),
       dock:op?dockBtn('اعتماد الاختيار','dispatch({t:\'PICK\',o:UI.sel})',UI.sel===null):flipBtn(key,'اسحب البطاقة')}}
   if(s.phase==='summary'){
@@ -477,9 +484,23 @@ function insights(s){
   const hd=s.mode==='counselor'?D.modes.counselor.ins:D.modes.home.ins;
   const q=s.mode==='counselor'?D.modes.counselor.q:D.modes.home.q;
   return `<div class="note"><b>${hd}</b><ul class="ins">${L.map(x=>'<li>'+x+'</li>').join('')}</ul><b>${q}</b></div>`}
+function liveRow(){
+  const s=G;if(!['mod','group','decide','reveal','solo'].includes(s.phase))return '';
+  const m=D.mods[s.mod],g=s.grp?D.grp[s.grp]:null,n=s.n;
+  let pm=0,pt=0,ps=0,held=null,jn=null;
+  if(s.phase==='solo'){held=s.held;jn=s.joined.length;if(s.held){const gc=gCost(s.mod,g.option);pm+=gc.m*jn;pt+=gc.t*jn;ps+=gc.s*jn+jn}
+    s.solo.forEach(e=>{if(e.pick!==null){const k=sCost(s.mod,D.solo[e.card].options[e.pick]);pm+=k.m;pt+=k.t;ps+=k.s}})}
+  if(m.shock&&s.phase!=='mod'){pm+=n;pt+=n}
+  const pend='<span class="pend">…</span>';
+  const tag=held===null?(s.phase==='decide'||s.phase==='reveal'?'<span class="tag">بانتظار القرارات</span>':'<span class="tag">جارية</span>'):`<span class="tag ${held?'ok':'no'}">${held?'قام النشاط':'فشل النشاط'} · ${jn}/${n}</span>`;
+  const picks=s.phase==='solo'?s.solo.map(e=>e.pick!==null?`${s.names[e.p]}: ${D.solo[e.card].options[e.pick].name}`:`${s.names[e.p]}: …`).join(' · '):'';
+  return `<div class="rr hl"><div class="rn">${s.round}</div><div class="rb"><div class="rt"><b>${m.name}</b>${tag}</div>
+   <div class="rs">${g?g.text:pend}</div>${picks?`<div class="rs">${picks}</div>`:''}
+   <div class="rc"><span class="chp m">مال −${pm}</span><span class="chp t">وقت −${pt}</span><span class="chp s">رضا +${ps}</span></div></div></div>`}
 function sheet(){
   if(!UI.sheetOpen)return '';
-  const rows=G.log.map((r,i)=>{const hl=i===G.log.length-1&&G.phase==='summary';
+  const live=liveRow();
+  const rows=live+G.log.slice().reverse().map((r,i)=>{const hl=i===0&&G.phase==='summary';
     return `<div class="rr ${hl?'hl':''}"><div class="rn">${r.r}</div><div class="rb"><div class="rt"><b>${D.mods[r.mod].name}</b><span class="tag ${r.held?'ok':'no'}">${r.held?'قام النشاط':'فشل النشاط'} · ${r.joined.length}/${G.n}</span></div>
       <div class="rs">${D.grp[r.grp].text}</div><div class="rc"><span class="chp m">مال −${r.tm}</span><span class="chp t">وقت −${r.tt}</span><span class="chp s">رضا +${r.sat}</span></div>
       <div class="rbal"><div class="m">رصيد المال ${r.after[0]} / ${G.cap}<i><u style="width:${100*r.after[0]/G.cap}%"></u></i></div><div class="t">رصيد الوقت ${r.after[1]} / ${G.cap}<i><u style="width:${100*r.after[1]/G.cap}%"></u></i></div></div></div></div>`}).join('')
